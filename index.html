@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عالم الأبراج والفلك</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div id="live-clock">جاري تحميل الوقت...</div>
+        <h1>برنامج الفلك والأبراج الشامل</h1>
+    </header>
+
+    <nav>
+        <button class="nav-btn active" onclick="showSection('home')">اكتشف برجك</button>
+        <button class="nav-btn" onclick="showSection('info')">معلومات الأبراج</button>
+        <button class="nav-btn" onclick="showSection('compatibility')">توافق الأبراج</button>
+        <button class="nav-btn" onclick="showSection('luck')">حظك اليوم</button>
+        <button class="nav-btn" onclick="showSection('age')">حاسبة العمر</button>
+    </nav>
+
+    <main>
+        <div id="home" class="section active">
+            <h2>اكتشف ما هو برجك</h2>
+            <p>أدخل تاريخ ميلادك لمعرفة برجك الفلكي بدقة.</p>
+            
+            <label>يوم الميلاد:</label>
+            <input type="number" id="day" placeholder="مثال: 15" min="1" max="31">
+            
+            <label>شهر الميلاد:</label>
+            <select id="month">
+                <option value="1">يناير (1)</option>
+                <option value="2">فبراير (2)</option>
+                <option value="3">مارس (3)</option>
+                <option value="4">أبريل (4)</option>
+                <option value="5">مايو (5)</option>
+                <option value="6">يونيو (6)</option>
+                <option value="7">يوليو (7)</option>
+                <option value="8">أغسطس (8)</option>
+                <option value="9">سبتمبر (9)</option>
+                <option value="10">أكتوبر (10)</option>
+                <option value="11">نوفمبر (11)</option>
+                <option value="12">ديسمبر (12)</option>
+            </select>
+
+            <button class="action-btn" onclick="findZodiac()">اعرف برجك</button>
+
+            <div id="zodiac-result" class="result-box" style="display:none;"></div>
+        </div>
+
+        <div id="info" class="section">
+            <h2>موسوعة الأبراج الشاملة</h2>
+            <p>اختر البرج لعرض المميزات، العيوب، والسمات الشخصية بالتفصيل.</p>
+            
+            <label>اختر البرج:</label>
+            <select id="info-select">
+                <option value="aries">الحمل</option>
+                <option value="taurus">الثور</option>
+                <option value="gemini">الجوزاء</option>
+                <option value="cancer">السرطان</option>
+                <option value="leo">الأسد</option>
+                <option value="virgo">العذراء</option>
+                <option value="libra">الميزان</option>
+                <option value="scorpio">العقرب</option>
+                <option value="sagittarius">القوس</option>
+                <option value="capricorn">الجدي</option>
+                <option value="aquarius">الدلو</option>
+                <option value="pisces">الحوت</option>
+            </select>
+
+            <button class="action-btn" onclick="showZodiacInfo()">عرض التفاصيل</button>
+            <div id="info-result" class="result-box" style="display:none;"></div>
+        </div>
+
+        <div id="compatibility" class="section">
+            <h2>تحليل التوافق العاطفي</h2>
+            <p>تحليل دقيق للعلاقة بين برجين بناءً على العناصر والصفات.</p>
+            
+            <label>البرج الأول (الطرف الأول):</label>
+            <select id="comp-sign1">
+                <option value="aries">الحمل</option>
+                <option value="taurus">الثور</option>
+                <option value="gemini">الجوزاء</option>
+                <option value="cancer">السرطان</option>
+                <option value="leo">الأسد</option>
+                <option value="virgo">العذراء</option>
+                <option value="libra">الميزان</option>
+                <option value="scorpio">العقرب</option>
+                <option value="sagittarius">القوس</option>
+                <option value="capricorn">الجدي</option>
+                <option value="aquarius">الدلو</option>
+                <option value="pisces">الحوت</option>
+            </select>
+
+            <label>البرج الثاني (الطرف الثاني):</label>
+            <select id="comp-sign2">
+                <option value="aries">الحمل</option>
+                <option value="taurus">الثور</option>
+                <option value="gemini">الجوزاء</option>
+                <option value="cancer">السرطان</option>
+                <option value="leo">الأسد</option>
+                <option value="virgo">العذراء</option>
+                <option value="libra">الميزان</option>
+                <option value="scorpio">العقرب</option>
+                <option value="sagittarius">القوس</option>
+                <option value="capricorn">الجدي</option>
+                <option value="aquarius">الدلو</option>
+                <option value="pisces">الحوت</option>
+            </select>
+
+            <button class="action-btn" onclick="checkCompatibility()">تحليل التوافق</button>
+            <div id="comp-result" class="result-box" style="display:none;"></div>
+        </div>
+
+        <div id="luck" class="section">
+            <h2>حظك اليوم</h2>
+            <p>لمعرفة توقعات الفلك لحظك اليوم، يرجى اختيار برجك للانتقال إلى المصدر المعتمد.</p>
+            <label>اختر برجك:</label>
+            <select id="luck-sign">
+                <option value="aries">الحمل</option>
+                <option value="taurus">الثور</option>
+                <option value="gemini">الجوزاء</option>
+                <option value="cancer">السرطان</option>
+                <option value="leo">الأسد</option>
+                <option value="virgo">العذراء</option>
+                <option value="libra">الميزان</option>
+                <option value="scorpio">العقرب</option>
+                <option value="sagittarius">القوس</option>
+                <option value="capricorn">الجدي</option>
+                <option value="aquarius">الدلو</option>
+                <option value="pisces">الحوت</option>
+            </select>
+            <button class="action-btn" onclick="getLuck()">معرفة حظي اليوم (مصدر موثوق)</button>
+        </div>
+
+        <div id="age" class="section">
+            <h2>حاسبة العمر الدقيقة</h2>
+            <label>أدخل تاريخ ميلادك الكامل:</label>
+            <input type="date" id="birthdate">
+            <button class="action-btn" onclick="calculateAge()">احسب عمري</button>
+            <div id="age-result" class="result-box" style="display:none;"></div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>مع تحيات المبرمج <br> <span>أمير لمعي</span></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
